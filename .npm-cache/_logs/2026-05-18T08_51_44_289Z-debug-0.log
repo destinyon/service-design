@@ -1,0 +1,19 @@
+0 verbose cli D:\Applications\node.js\node.exe D:\Applications\node.js\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.6.1
+2 info using node@v24.11.0
+3 silly config load:file:D:\Applications\node.js\node_modules\npm\npmrc
+4 silly config load:file:D:\service-design\frontend\.npmrc
+5 silly config load:file:C:\Users\why20\.npmrc
+6 silly config load:file:D:\Applications\node.js\node_global\etc\npmrc
+7 verbose title npm run dev --host 127.0.0.1 --port 5173
+8 verbose argv "run" "dev" "--" "--host" "127.0.0.1" "--port" "5173"
+9 verbose logfile logs-max:10 dir:d:\service-design\.npm-cache\_logs\2026-05-18T08_51_44_289Z-
+10 verbose logfile d:\service-design\.npm-cache\_logs\2026-05-18T08_51_44_289Z-debug-0.log
+11 silly logfile start cleaning logs, removing 1 files
+12 silly logfile done cleaning log files
+13 verbose cwd D:\service-design\frontend
+14 verbose os Windows_NT 10.0.26100
+15 verbose node v24.11.0
+16 verbose npm  v11.6.1
+17 verbose exit 1
+18 verbose code 1

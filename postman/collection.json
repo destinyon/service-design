@@ -1,0 +1,94 @@
+{
+  "info": {
+    "name": "天气庄园 API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "token", "value": "" },
+    { "key": "adminToken", "value": "" },
+    { "key": "cityCode", "value": "320100" },
+    { "key": "provinceCode", "value": "320000" }
+  ],
+  "item": [
+    {
+      "name": "登录普通用户",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"username\": \"why\",\n  \"password\": \"123456\"\n}" },
+        "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] }
+      }
+    },
+    {
+      "name": "登录管理员",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"123456\"\n}" },
+        "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] }
+      }
+    },
+    {
+      "name": "查询候选城市",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/cities?provinceCode={{provinceCode}}", "host": ["{{baseUrl}}"], "path": ["api", "cities"], "query": [{ "key": "provinceCode", "value": "{{provinceCode}}" }] }
+      }
+    },
+    {
+      "name": "查询天气聚合资源",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/weather/cities/{{cityCode}}", "host": ["{{baseUrl}}"], "path": ["api", "weather", "cities", "{{cityCode}}"] }
+      }
+    },
+    {
+      "name": "收藏城市",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"cityCode\": \"{{cityCode}}\"\n}" },
+        "url": { "raw": "{{baseUrl}}/api/users/me/favorites", "host": ["{{baseUrl}}"], "path": ["api", "users", "me", "favorites"] }
+      }
+    },
+    {
+      "name": "发表评论",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"content\": \"今天适合晚间出行，风力不大。\"\n}" },
+        "url": { "raw": "{{baseUrl}}/api/weather/cities/{{cityCode}}/comments", "host": ["{{baseUrl}}"], "path": ["api", "weather", "cities", "{{cityCode}}", "comments"] }
+      }
+    },
+    {
+      "name": "个人中心",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{baseUrl}}/api/users/me", "host": ["{{baseUrl}}"], "path": ["api", "users", "me"] }
+      }
+    },
+    {
+      "name": "管理员刷新天气缓存",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+        "url": { "raw": "{{baseUrl}}/api/weather/cities/{{cityCode}}/sync", "host": ["{{baseUrl}}"], "path": ["api", "weather", "cities", "{{cityCode}}", "sync"] }
+      }
+    },
+    {
+      "name": "高德行政区划边界",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/amap/map/regions?provinceCode={{provinceCode}}", "host": ["{{baseUrl}}"], "path": ["api", "amap", "map", "regions"], "query": [{ "key": "provinceCode", "value": "{{provinceCode}}" }] }
+      }
+    }
+  ]
+}

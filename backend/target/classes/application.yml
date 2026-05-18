@@ -1,0 +1,36 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: weather-manor
+  profiles:
+    default: local
+  config:
+    import: optional:classpath:application-local.yml
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc:
+          time_zone: Asia/Shanghai
+
+weather:
+  amap:
+    base-url: https://restapi.amap.com/v3
+    cache-ttl-seconds: 120
+
+app:
+  oss:
+    endpoint: ${OSS_ENDPOINT:oss-cn-beijing.aliyuncs.com}
+    bucket: ${OSS_BUCKET:service-design}
+    avatar-prefix: ${OSS_AVATAR_PREFIX:avatar/}
+    access-key-id: ${OSS_ACCESS_KEY_ID:}
+    access-key-secret: ${OSS_ACCESS_KEY_SECRET:}
