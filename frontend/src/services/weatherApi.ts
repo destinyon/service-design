@@ -249,6 +249,7 @@ export async function loadWeather(city: NormalizedCity): Promise<{
 }> {
   try {
     const response = await api.get<ApiResponse<WeatherBundle> | WeatherBundle>(`/api/weather/cities/${city.code}`)
+    console.log("Raw weather response:", response.data)
     const bundle = unwrap(response.data, '天气服务返回为空')
     const live = bundle.weather?.live
     if (!live) {

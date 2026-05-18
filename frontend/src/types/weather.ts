@@ -15,6 +15,7 @@ export interface City {
   provinceCode?: string
   provinceName?: string
   cityName?: string
+  adcode?: string
   name?: string
   url?: string
   summary?: string

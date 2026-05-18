@@ -41,36 +41,26 @@ public class WeatherService {
     }
 
     public List<Province> provinces() {
-        List<Province> provinces = provinceRepository.findAll().stream()
-                .filter(province -> isAmapAdcode(province.getCode()))
+        return provinceRepository.findAll().stream()
                 .sorted(Comparator.comparing(Province::getName))
                 .toList();
-        return provinces;
     }
 
     public List<City> cities(String provinceCode) {
         if (provinceCode != null && !provinceCode.isBlank()) {
-            List<City> cities = cityRepository.findByProvinceCodeOrderByCityNameAsc(provinceCode).stream()
-                    .filter(city -> isAmapAdcode(city.getCode()) && isAmapAdcode(city.getProvinceCode()))
-                    .toList();
-            return cities;
+            return cityRepository.findByProvinceCodeAndAdcodeIsNotNullOrderByCityNameAsc(provinceCode);
         }
-        List<City> cities = cityRepository.findAll().stream()
-                .filter(city -> isAmapAdcode(city.getCode()) && isAmapAdcode(city.getProvinceCode()))
-                .sorted(Comparator.comparing(City::getProvinceName).thenComparing(City::getCityName))
-                .toList();
-        return cities;
+        return cityRepository.findByAdcodeIsNotNullOrderByProvinceNameAscCityNameAsc();
     }
 
     public City city(String code) {
         return cityRepository.findById(code)
-                .filter(city -> isAmapAdcode(city.getCode()) && isAmapAdcode(city.getProvinceCode()))
                 .orElseThrow(() -> new BusinessException(HttpStatus.NOT_FOUND, "城市不存在"));
     }
 
     public WeatherBundle weatherBundle(String cityCode) {
         City city = city(cityCode);
-        var weather = amapWeatherService.weatherByAdcode(city.getCode(), city.getCityName(), city.getProvinceName());
+        var weather = amapWeatherService.weatherByAdcode(requireAdcode(city), city.getCityName(), city.getProvinceName());
         return new WeatherBundle(
                 city,
                 weather,
@@ -85,11 +75,14 @@ public class WeatherService {
 
     public SyncResult syncCity(String cityCode) {
         City city = city(cityCode);
-        var weather = amapWeatherService.weatherByAdcode(city.getCode(), city.getCityName(), city.getProvinceName());
+        var weather = amapWeatherService.weatherByAdcode(requireAdcode(city), city.getCityName(), city.getProvinceName());
         return new SyncResult(cityCode, city.getCityName(), weather.cacheHit(), weather.ttlSeconds(), "已刷新天气缓存");
     }
 
-    private boolean isAmapAdcode(String value) {
-        return value != null && value.matches("\\d{6}");
+    private String requireAdcode(City city) {
+        if (city.getAdcode() == null || city.getAdcode().isBlank()) {
+            throw new BusinessException(HttpStatus.BAD_REQUEST, "城市缺少 adcode");
+        }
+        return city.getAdcode();
     }
 }

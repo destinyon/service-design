@@ -142,6 +142,8 @@ public class UserService {
     @Transactional
     public CommentDto addComment(String username, String cityCode, String content, Long parentId) {
         UserAccount user = currentUser(username);
+        cityRepository.findById(cityCode)
+                .orElseThrow(() -> new BusinessException(HttpStatus.NOT_FOUND, "城市不存在"));
         Comment comment = new Comment();
         if (parentId != null) {
             Comment parent = commentRepository.findById(parentId)

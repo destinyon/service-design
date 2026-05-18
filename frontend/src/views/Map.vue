@@ -354,6 +354,7 @@ async function chooseCity(city: NormalizedCity) {
     weather.value = result.weather
     hourlyForecasts.value = result.hourlyForecasts
     dailyForecasts.value = result.dailyForecasts
+
     comments.value = result.comments
     await nextTick()
     renderTrendChart()

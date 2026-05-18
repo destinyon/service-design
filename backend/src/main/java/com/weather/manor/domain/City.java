@@ -21,6 +21,9 @@ public class City {
     @Column(nullable = false, length = 64)
     private String cityName;
 
+    @Column(length = 16)
+    private String adcode;
+
     @Column(length = 255)
     private String url;
 
@@ -31,10 +34,15 @@ public class City {
     }
 
     public City(String code, String provinceCode, String provinceName, String cityName, String url, String summary) {
+        this(code, provinceCode, provinceName, cityName, null, url, summary);
+    }
+
+    public City(String code, String provinceCode, String provinceName, String cityName, String adcode, String url, String summary) {
         this.code = code;
         this.provinceCode = provinceCode;
         this.provinceName = provinceName;
         this.cityName = cityName;
+        this.adcode = adcode;
         this.url = url;
         this.summary = summary;
     }
@@ -71,6 +79,14 @@ public class City {
         this.cityName = cityName;
     }
 
+    public String getAdcode() {
+        return adcode;
+    }
+
+    public void setAdcode(String adcode) {
+        this.adcode = adcode;
+    }
+
     public String getUrl() {
         return url;
     }
@@ -87,4 +103,3 @@ public class City {
         this.summary = summary;
     }
 }
-

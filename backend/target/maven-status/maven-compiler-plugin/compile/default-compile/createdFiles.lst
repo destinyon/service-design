@@ -9,9 +9,11 @@ com\weather\manor\dto\WeatherDtos$WeatherBundle.class
 com\weather\manor\repository\MapResourceRepository.class
 com\weather\manor\config\SecurityConfig.class
 com\weather\manor\domain\MapResource.class
+com\weather\manor\service\UserService.class
 com\weather\manor\service\AmapWeatherService$CacheEntry.class
 com\weather\manor\repository\FavoriteRepository.class
 com\weather\manor\repository\CityRepository.class
+com\weather\manor\web\UserController.class
 com\weather\manor\dto\AuthDtos$LoginRequest.class
 com\weather\manor\dto\UserDtos$UserProfile.class
 com\weather\manor\domain\UserAccount.class
@@ -20,6 +22,7 @@ com\weather\manor\domain\Favorite.class
 com\weather\manor\service\AmapWeatherService.class
 com\weather\manor\dto\WeatherDtos$DailyForecast.class
 com\weather\manor\dto\UserDtos$UpdateProfileRequest.class
+com\weather\manor\service\CommentDtoMapper.class
 com\weather\manor\dto\WeatherDtos$HourlyForecast.class
 com\weather\manor\dto\AmapMapDtos$MapBoundaryResponse.class
 com\weather\manor\repository\CommentRepository.class
@@ -43,6 +46,8 @@ com\weather\manor\dto\AuthDtos$LoginResponse.class
 com\weather\manor\dto\AmapWeatherDtos.class
 com\weather\manor\dto\WeatherDtos$FavoriteRequest.class
 com\weather\manor\service\AuthService.class
+com\weather\manor\web\WeatherController.class
+com\weather\manor\service\WeatherService.class
 com\weather\manor\domain\UserRole.class
 com\weather\manor\dto\UserDtos.class
 com\weather\manor\repository\AttractionRepository.class
