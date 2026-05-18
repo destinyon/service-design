@@ -128,13 +128,16 @@ function numberFromTemperature(value: string) {
 }
 
 function dayKeyFromDate(value: string) {
-  const matched = value?.match(/(\d{1,2})$/)
-  return matched ? matched[1].padStart(2, '0') : ''
+  const isoDate = value?.match(/\d{4}-\d{2}-\d{2}/)
+  if (isoDate) return isoDate[0]
+  const slashDate = value?.match(/\d{4}\/\d{2}\/\d{2}/)
+  if (slashDate) return slashDate[0].replaceAll('/', '-')
+  return ''
 }
 
 function dayKeyFromTime(value: string) {
-  const matched = value?.match(/(\d{4}-\d{2}-\d{2})T\d{2}:\d{2}/)
-  return matched ? matched[1].padStart(2, '0') : ''
+  const matched = value?.match(/(\d{4})[/-](\d{2})[/-](\d{2})[ T]\d{2}:\d{2}/)
+  return matched ? `${matched[1]}-${matched[2]}-${matched[3]}` : ''
 }
 
 function maxOrNull(values: number[]) {
@@ -607,7 +610,7 @@ onUnmounted(() => {
             <p>{{ weather.text }} {{ weather.windDirection }} {{ weather.windPower }}</p>
           </div>
           <div class="weather-metrics">
-            <div><span>降水量</span><b>{{ hourlyForecasts[0]?.precipitation || '--' }}</b></div>
+            <div><span>降水量</span><b>{{ weather.precipitation || hourlyForecasts[0]?.precipitation || '--' }}</b></div>
             <div><span>相对湿度</span><b>{{ weather.humidity }}%</b></div>
             <div><span>体感温度</span><b>{{ weather.feelsLike }}°C</b></div>
             <div><span>空气质量</span><b>{{ weather.aqi }}</b></div>

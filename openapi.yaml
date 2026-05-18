@@ -61,6 +61,7 @@ paths:
   /api/weather/cities/{code}:
     get:
       summary: 查询城市天气聚合资源
+      description: 使用候选城市编码查询中央气象台实时天气、未来 48 小时预报和未来 7 天预报。
       parameters:
         - $ref: '#/components/parameters/CityCode'
       responses:
@@ -216,7 +217,7 @@ components:
       required: true
       schema:
         type: string
-      example: '320100'
+      example: 'Wqsps'
   schemas:
     RegisterRequest:
       type: object

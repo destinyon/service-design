@@ -249,12 +249,13 @@ export async function loadWeather(city: NormalizedCity): Promise<{
 }> {
   try {
     const response = await api.get<ApiResponse<WeatherBundle> | WeatherBundle>(`/api/weather/cities/${city.code}`)
-    console.log("Raw weather response:", response.data)
     const bundle = unwrap(response.data, '天气服务返回为空')
     const live = bundle.weather?.live
     if (!live) {
       throw new ServiceError('天气服务未返回实时天气数据')
     }
+    const hourlyForecasts = requireForecastArray(bundle.hourlyForecasts, 16, '天气服务未返回完整的未来48小时预报')
+    const dailyForecasts = requireForecastArray(bundle.dailyForecasts, 7, '天气服务未返回完整的未来7天预报')
 
     const temperature = live.temperature || '--'
     return {
@@ -262,8 +263,9 @@ export async function loadWeather(city: NormalizedCity): Promise<{
         icon: iconForWeather(live.weather),
         text: live.weather || '未知',
         temperature,
-        feelsLike: temperature,
+        feelsLike: live.feelsLike || temperature,
         humidity: live.humidity || '--',
+        precipitation: live.precipitation,
         aqi: '实时',
         windDirection: live.windDirection || '风向未知',
         windPower: live.windPower || '--',
@@ -271,13 +273,20 @@ export async function loadWeather(city: NormalizedCity): Promise<{
         source: bundle.weather?.source || '后端天气服务',
         message: bundle.weather?.message || bundle.message
       },
-      hourlyForecasts: Array.isArray(bundle.hourlyForecasts) ? bundle.hourlyForecasts : [],
-      dailyForecasts: Array.isArray(bundle.dailyForecasts) ? bundle.dailyForecasts : [],
+      hourlyForecasts,
+      dailyForecasts,
       comments: Array.isArray(bundle.comments) ? bundle.comments : []
     }
   } catch (error) {
     throw toServiceError(error, `${city.displayName} 天气服务暂不可用`)
   }
+}
+
+function requireForecastArray<T>(value: T[] | undefined, minLength: number, message: string): T[] {
+  if (!Array.isArray(value) || value.length < minLength) {
+    throw new ServiceError(message)
+  }
+  return value
 }
 
 function iconForWeather(text?: string): string {

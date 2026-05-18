@@ -17,6 +17,7 @@ D:\service-design\backend\src\main\java\com\weather\manor\dto\AmapWeatherDtos.ja
 D:\service-design\backend\src\main\java\com\weather\manor\dto\AuthDtos.java
 D:\service-design\backend\src\main\java\com\weather\manor\dto\CommentDto.java
 D:\service-design\backend\src\main\java\com\weather\manor\dto\MapDtos.java
+D:\service-design\backend\src\main\java\com\weather\manor\dto\NmcWeatherDtos.java
 D:\service-design\backend\src\main\java\com\weather\manor\dto\UserDtos.java
 D:\service-design\backend\src\main\java\com\weather\manor\dto\WeatherDtos.java
 D:\service-design\backend\src\main\java\com\weather\manor\repository\AttractionRepository.java
@@ -34,6 +35,8 @@ D:\service-design\backend\src\main\java\com\weather\manor\service\AmapWeatherSer
 D:\service-design\backend\src\main\java\com\weather\manor\service\AuthService.java
 D:\service-design\backend\src\main\java\com\weather\manor\service\CommentDtoMapper.java
 D:\service-design\backend\src\main\java\com\weather\manor\service\MapResourceService.java
+D:\service-design\backend\src\main\java\com\weather\manor\service\NmcApiClient.java
+D:\service-design\backend\src\main\java\com\weather\manor\service\NmcWeatherService.java
 D:\service-design\backend\src\main\java\com\weather\manor\service\OssStorageService.java
 D:\service-design\backend\src\main\java\com\weather\manor\service\UserService.java
 D:\service-design\backend\src\main\java\com\weather\manor\service\WeatherService.java

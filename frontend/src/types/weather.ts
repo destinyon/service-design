@@ -42,6 +42,7 @@ export interface WeatherNow {
   temperature: string
   feelsLike: string
   humidity: string
+  precipitation?: string
   aqi: string
   windDirection: string
   windPower: string
@@ -137,13 +138,21 @@ export interface WeatherBundle {
   city: City
   weather: {
     live?: {
+      province?: string
+      city?: string
+      stationCode?: string
       weather?: string
       temperature?: string
+      feelsLike?: string
       windDirection?: string
       windPower?: string
       humidity?: string
+      precipitation?: string
       reportTime?: string
     }
+    forecasts?: DailyForecast[]
+    cacheHit?: boolean
+    ttlSeconds?: number
     source?: string
     message?: string
   }

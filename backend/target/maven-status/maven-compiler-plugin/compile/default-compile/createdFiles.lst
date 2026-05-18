@@ -7,6 +7,7 @@ com\weather\manor\dto\AmapWeatherDtos$AmapWeatherBundle.class
 com\weather\manor\dto\AmapMapDtos$MapRegion.class
 com\weather\manor\dto\WeatherDtos$WeatherBundle.class
 com\weather\manor\repository\MapResourceRepository.class
+com\weather\manor\service\NmcWeatherService$1.class
 com\weather\manor\config\SecurityConfig.class
 com\weather\manor\domain\MapResource.class
 com\weather\manor\service\UserService.class

@@ -23,6 +23,9 @@ spring:
           time_zone: Asia/Shanghai
 
 weather:
+  nmc:
+    base-url: http://www.nmc.cn
+    cache-ttl-seconds: 120
   amap:
     base-url: https://restapi.amap.com/v3
     cache-ttl-seconds: 120

@@ -17,7 +17,7 @@ import java.util.List;
 
 @Service
 public class WeatherService {
-    private final AmapWeatherService amapWeatherService;
+    private final NmcWeatherService nmcWeatherService;
     private final ProvinceRepository provinceRepository;
     private final CityRepository cityRepository;
     private final AttractionRepository attractionRepository;
@@ -25,14 +25,14 @@ public class WeatherService {
     private final CommentDtoMapper commentDtoMapper;
 
     public WeatherService(
-            AmapWeatherService amapWeatherService,
+            NmcWeatherService nmcWeatherService,
             ProvinceRepository provinceRepository,
             CityRepository cityRepository,
             AttractionRepository attractionRepository,
             CommentRepository commentRepository,
             CommentDtoMapper commentDtoMapper
     ) {
-        this.amapWeatherService = amapWeatherService;
+        this.nmcWeatherService = nmcWeatherService;
         this.provinceRepository = provinceRepository;
         this.cityRepository = cityRepository;
         this.attractionRepository = attractionRepository;
@@ -60,11 +60,12 @@ public class WeatherService {
 
     public WeatherBundle weatherBundle(String cityCode) {
         City city = city(cityCode);
-        var weather = amapWeatherService.weatherByAdcode(requireAdcode(city), city.getCityName(), city.getProvinceName());
+        var snapshot = nmcWeatherService.weatherByStation(city.getCode(), city.getCityName(), city.getProvinceName());
+        var weather = snapshot.weather();
         return new WeatherBundle(
                 city,
                 weather,
-                List.of(),
+                snapshot.hourlyForecasts(),
                 weather.forecasts(),
                 attractionRepository.findByCityCodeOrderByIdAsc(cityCode),
                 commentDtoMapper.toDtos(commentRepository.findByCityCodeOrderByCreatedAtAsc(cityCode)),
@@ -75,14 +76,9 @@ public class WeatherService {
 
     public SyncResult syncCity(String cityCode) {
         City city = city(cityCode);
-        var weather = amapWeatherService.weatherByAdcode(requireAdcode(city), city.getCityName(), city.getProvinceName());
+        nmcWeatherService.evict(city.getCode());
+        var snapshot = nmcWeatherService.weatherByStation(city.getCode(), city.getCityName(), city.getProvinceName());
+        var weather = snapshot.weather();
         return new SyncResult(cityCode, city.getCityName(), weather.cacheHit(), weather.ttlSeconds(), "已刷新天气缓存");
-    }
-
-    private String requireAdcode(City city) {
-        if (city.getAdcode() == null || city.getAdcode().isBlank()) {
-            throw new BusinessException(HttpStatus.BAD_REQUEST, "城市缺少 adcode");
-        }
-        return city.getAdcode();
     }
 }

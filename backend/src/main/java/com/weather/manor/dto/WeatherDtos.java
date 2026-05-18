@@ -2,7 +2,7 @@ package com.weather.manor.dto;
 
 import com.weather.manor.domain.Attraction;
 import com.weather.manor.domain.City;
-import com.weather.manor.dto.AmapWeatherDtos.AmapWeatherBundle;
+import com.weather.manor.dto.NmcWeatherDtos.NmcWeatherBundle;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
@@ -14,7 +14,7 @@ public final class WeatherDtos {
 
     public record WeatherBundle(
             City city,
-            AmapWeatherBundle weather,
+            NmcWeatherBundle weather,
             List<HourlyForecast> hourlyForecasts,
             List<DailyForecast> dailyForecasts,
             List<Attraction> attractions,
