@@ -1,0 +1,23 @@
+.npm-cache/
+frontend/.npm-cache/
+
+# Java / Maven
+backend/target/
+backend/server.log
+
+# Node / Vite
+node_modules/
+backend/node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/*.tsbuildinfo
+frontend/node_modules/.tmp/
+
+# Local configuration and secrets
+backend/src/main/resources/application-local.yml
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+.vscode/

@@ -12,8 +12,7 @@ D:\service-design\backend\src\main\java\com\weather\manor\domain\MapResource.jav
 D:\service-design\backend\src\main\java\com\weather\manor\domain\Province.java
 D:\service-design\backend\src\main\java\com\weather\manor\domain\UserAccount.java
 D:\service-design\backend\src\main\java\com\weather\manor\domain\UserRole.java
-D:\service-design\backend\src\main\java\com\weather\manor\dto\AmapMapDtos.java
-D:\service-design\backend\src\main\java\com\weather\manor\dto\AmapWeatherDtos.java
+D:\service-design\backend\src\main\java\com\weather\manor\dto\AttractionDto.java
 D:\service-design\backend\src\main\java\com\weather\manor\dto\AuthDtos.java
 D:\service-design\backend\src\main\java\com\weather\manor\dto\CommentDto.java
 D:\service-design\backend\src\main\java\com\weather\manor\dto\MapDtos.java
@@ -31,7 +30,7 @@ D:\service-design\backend\src\main\java\com\weather\manor\security\CustomUserDet
 D:\service-design\backend\src\main\java\com\weather\manor\security\JwtAuthenticationFilter.java
 D:\service-design\backend\src\main\java\com\weather\manor\security\JwtService.java
 D:\service-design\backend\src\main\java\com\weather\manor\service\AmapApiClient.java
-D:\service-design\backend\src\main\java\com\weather\manor\service\AmapWeatherService.java
+D:\service-design\backend\src\main\java\com\weather\manor\service\AttractionService.java
 D:\service-design\backend\src\main\java\com\weather\manor\service\AuthService.java
 D:\service-design\backend\src\main\java\com\weather\manor\service\CommentDtoMapper.java
 D:\service-design\backend\src\main\java\com\weather\manor\service\MapResourceService.java

@@ -1,11 +1,8 @@
 package com.weather.manor.web;
 
 import com.weather.manor.common.ApiResponse;
-import com.weather.manor.domain.MapResource;
 import com.weather.manor.dto.MapDtos.MapResourceResponse;
 import com.weather.manor.service.MapResourceService;
-
-import java.util.Map;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -31,4 +28,3 @@ public class MapController {
         return ApiResponse.success(mapResourceService.provinceMap(provinceCode));
     }
 }
-

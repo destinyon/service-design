@@ -1,4 +1,0 @@
--------------------------------------------------------------------------------
-Test set: com.weather.manor.WeatherManorApplicationTests
--------------------------------------------------------------------------------
-Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.467 s -- in com.weather.manor.WeatherManorApplicationTests

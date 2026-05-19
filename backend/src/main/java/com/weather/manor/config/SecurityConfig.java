@@ -36,7 +36,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/weather/cities/*/sync").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/admin/**").hasRole("ADMIN")
                         .requestMatchers("/api/auth/**").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/amap/**", "/api/maps/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/maps/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/provinces", "/api/cities/**", "/api/weather/**").permitAll()
                         .requestMatchers("/error").permitAll()
                         .anyRequest().authenticated()

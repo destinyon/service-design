@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: 天气庄园资源服务 API
   version: 1.0.0
-  description: 《服务开发技术》课程实验 REST API。
+  description: 服务开发技术课程实验 REST API。
 servers:
   - url: http://localhost:8080
 paths:
@@ -58,10 +58,29 @@ paths:
           description: 成功
         '404':
           description: 城市不存在
+  /api/maps/china:
+    get:
+      summary: 查询中国地图 GeoJSON
+      responses:
+        '200':
+          description: 成功
+  /api/maps/provinces/{provinceCode}:
+    get:
+      summary: 查询省内地图 GeoJSON
+      parameters:
+        - in: path
+          name: provinceCode
+          required: true
+          schema:
+            type: string
+          example: '320000'
+      responses:
+        '200':
+          description: 成功
   /api/weather/cities/{code}:
     get:
       summary: 查询城市天气聚合资源
-      description: 使用候选城市编码查询中央气象台实时天气、未来 48 小时预报、未来 7 天预报和前 12 个高德景点 POI。
+      description: 使用候选城市编码查询中央气象台实时天气、未来 48 小时预报、未来 7 天预报、前 12 个高德景点 POI 和评论。
       parameters:
         - $ref: '#/components/parameters/CityCode'
       responses:
@@ -86,13 +105,7 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              properties:
-                content:
-                  type: string
-                parentId:
-                  type: integer
-                  nullable: true
+              $ref: '#/components/schemas/CommentRequest'
       responses:
         '201':
           description: 创建成功
@@ -110,41 +123,6 @@ paths:
           description: 刷新成功
         '403':
           description: 权限不足
-  /api/amap/weather/city:
-    get:
-      summary: 高德城市天气查询
-      description: 用户点击候选城市时按 6 位高德 adcode 查询实时天气和预报，后端使用 2 分钟 TTL 缓存。
-      parameters:
-        - in: query
-          name: adcode
-          required: true
-          schema:
-            type: string
-          example: '320100'
-      responses:
-        '200':
-          description: 成功
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/AmapWeatherResponse'
-  /api/amap/map/regions:
-    get:
-      summary: 高德行政区划边界代理
-      description: 返回省级或城市级行政区划边界，供前端渲染可点击高亮区域。
-      parameters:
-        - in: query
-          name: provinceCode
-          schema:
-            type: string
-          example: '320000'
-      responses:
-        '200':
-          description: 成功
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/MapBoundaryResponse'
   /api/users/me:
     get:
       summary: 查询个人中心
@@ -155,6 +133,52 @@ paths:
           description: 成功
         '401':
           description: 未登录
+  /api/users/me/profile:
+    put:
+      summary: 修改个人信息
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateProfileRequest'
+      responses:
+        '200':
+          description: 成功
+  /api/users/me/avatar:
+    post:
+      summary: 上传头像
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: 成功
+  /api/users/me/password:
+    put:
+      summary: 修改密码
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangePasswordRequest'
+      responses:
+        '200':
+          description: 成功
   /api/users/me/favorites:
     post:
       summary: 收藏城市
@@ -165,13 +189,7 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              properties:
-                cityCode:
-                  type: string
-                priority:
-                  type: integer
-                  default: 0
+              $ref: '#/components/schemas/FavoriteRequest'
       responses:
         '201':
           description: 收藏成功
@@ -181,16 +199,17 @@ paths:
       security:
         - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/CityCode'
+        - in: path
+          name: cityCode
+          required: true
+          schema:
+            type: string
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              type: object
-              properties:
-                priority:
-                  type: integer
+              $ref: '#/components/schemas/FavoritePriorityRequest'
       responses:
         '200':
           description: 成功
@@ -200,7 +219,11 @@ paths:
       security:
         - bearerAuth: []
       parameters:
-        - $ref: '#/components/parameters/CityCode'
+        - in: path
+          name: cityCode
+          required: true
+          schema:
+            type: string
       responses:
         '200':
           description: 成功
@@ -217,7 +240,7 @@ components:
       required: true
       schema:
         type: string
-      example: 'Wqsps'
+      example: Wqsps
   schemas:
     RegisterRequest:
       type: object
@@ -239,95 +262,42 @@ components:
         password:
           type: string
           example: '123456'
-    AmapWeatherResponse:
+    UpdateProfileRequest:
       type: object
       properties:
-        code:
-          type: integer
-          example: 200
-        msg:
+        displayName:
           type: string
-          example: success
-        data:
-          $ref: '#/components/schemas/AmapWeatherBundle'
-    AmapWeatherBundle:
+        email:
+          type: string
+    ChangePasswordRequest:
       type: object
+      required: [oldPassword, newPassword]
       properties:
-        location:
-          type: object
-          properties:
-            province:
-              type: string
-            city:
-              type: string
-            district:
-              type: string
-            adcode:
-              type: string
-            location:
-              type: string
-            source:
-              type: string
-        live:
-          type: object
-          properties:
-            weather:
-              type: string
-            temperature:
-              type: string
-            humidity:
-              type: string
-            reportTime:
-              type: string
-        forecasts:
-          type: array
-          items:
-            type: object
-        cacheHit:
-          type: boolean
-        ttlSeconds:
-          type: integer
-        source:
+        oldPassword:
           type: string
-          enum: [amap, cache]
-        message:
+        newPassword:
           type: string
-    MapBoundaryResponse:
+    FavoriteRequest:
       type: object
+      required: [cityCode]
       properties:
-        code:
-          type: integer
-          example: 200
-        msg:
+        cityCode:
           type: string
-          example: success
-        data:
-          type: object
-          properties:
-            scopeCode:
-              type: string
-            scopeName:
-              type: string
-            scopeLevel:
-              type: string
-            regions:
-              type: array
-              items:
-                type: object
-                properties:
-                  code:
-                    type: string
-                  name:
-                    type: string
-                  level:
-                    type: string
-                  parentCode:
-                    type: string
-                  polygons:
-                    type: array
-                    items:
-                      type: array
-                      items:
-                        type: array
-                        items:
-                          type: number
+        priority:
+          type: integer
+          default: 0
+    FavoritePriorityRequest:
+      type: object
+      required: [priority]
+      properties:
+        priority:
+          type: integer
+    CommentRequest:
+      type: object
+      required: [content]
+      properties:
+        content:
+          type: string
+        parentId:
+          type: integer
+          nullable: true
