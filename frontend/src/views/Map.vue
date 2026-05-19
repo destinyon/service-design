@@ -18,6 +18,7 @@ import {
   removeFavorite
 } from '../services/weatherApi'
 import type {
+  Attraction,
   AuthUser,
   Comment,
   CommentThread,
@@ -49,6 +50,7 @@ const selectedCity = ref<NormalizedCity | null>(null)
 const weather = ref<WeatherNow | null>(null)
 const hourlyForecasts = ref<HourlyForecast[]>([])
 const dailyForecasts = ref<DailyForecast[]>([])
+const attractions = ref<Attraction[]>([])
 const comments = ref<Comment[]>([])
 const mapData = ref<{ name: string; value: number; selected?: boolean }[]>([])
 const currentMapName = ref('china')
@@ -146,6 +148,18 @@ function maxOrNull(values: number[]) {
 
 function minOrNull(values: number[]) {
   return values.length ? Math.min(...values) : null
+}
+
+function attractionTypeLabel(value: string) {
+  return (value || '风景名胜').split(';').filter(Boolean).slice(-1)[0] || '风景名胜'
+}
+
+function attractionPhoto(attraction: Attraction) {
+  return attraction.photos?.find((photo) => photo.url)?.url || ''
+}
+
+function attractionAddress(attraction: Attraction) {
+  return attraction.address || [attraction.pname, attraction.cityname, attraction.adname].filter(Boolean).join('') || '暂无地址'
 }
 
 function parseGeoJson(resource: MapResourceResponse) {
@@ -357,6 +371,7 @@ async function chooseCity(city: NormalizedCity) {
     weather.value = result.weather
     hourlyForecasts.value = result.hourlyForecasts
     dailyForecasts.value = result.dailyForecasts
+    attractions.value = result.attractions
 
     comments.value = result.comments
     await nextTick()
@@ -374,6 +389,7 @@ function clearWeather() {
   weather.value = null
   hourlyForecasts.value = []
   dailyForecasts.value = []
+  attractions.value = []
   comments.value = []
   renderTrendChart()
 }
@@ -647,6 +663,36 @@ onUnmounted(() => {
       </div>
     </section>
 
+    <section class="panel attractions-panel">
+      <div class="section-head">
+        <div>
+          <h2>周边景点</h2>
+          <span>{{ selectedCity?.displayName || '未选择城市' }}</span>
+        </div>
+      </div>
+      <div v-if="attractions.length" class="attraction-grid">
+        <article v-for="item in attractions" :key="item.id || `${item.name}-${item.adcode}`" class="attraction-card">
+          <div class="attraction-media">
+            <img v-if="attractionPhoto(item)" :src="attractionPhoto(item)" :alt="item.name" loading="lazy" />
+            <div v-else class="attraction-fallback" aria-hidden="true">景</div>
+            <span v-if="item.rating" class="rating-badge">评分 {{ item.rating }}</span>
+          </div>
+          <div class="attraction-body">
+            <div class="attraction-title">
+              <h3>{{ item.name }}</h3>
+              <span>{{ attractionTypeLabel(item.type) }}</span>
+            </div>
+            <p>{{ attractionAddress(item) }}</p>
+            <div class="attraction-meta">
+              <span>{{ item.adname || item.cityname || '--' }}</span>
+              <span>{{ item.tel || '暂无电话' }}</span>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div v-else class="empty-state">选择城市后显示周边景点</div>
+    </section>
+
     <section class="panel comments-panel">
       <div class="section-head comment-section-head">
         <div>
@@ -737,6 +783,7 @@ onUnmounted(() => {
 
 .hourly-panel,
 .trend-panel,
+.attractions-panel,
 .comments-panel {
   grid-column: 1 / -1;
 }
@@ -1011,6 +1058,129 @@ button:disabled {
   inset: 0;
 }
 
+.attractions-panel .section-head > div {
+  display: grid;
+  gap: 4px;
+}
+
+.attractions-panel .section-head span {
+  color: #6f8794;
+  font-size: 13px;
+}
+
+.attraction-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.attraction-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #d6e7f0;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 14px 32px rgba(33, 91, 123, 0.1);
+}
+
+.attraction-media {
+  position: relative;
+  height: 142px;
+  background:
+    linear-gradient(135deg, rgba(12, 109, 150, 0.16), rgba(228, 155, 24, 0.2)),
+    #eef7fb;
+}
+
+.attraction-media img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.attraction-fallback {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: #0f5d87;
+  font-size: 40px;
+  font-weight: 800;
+}
+
+.rating-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  color: #4c3400;
+  background: #f4d95a;
+  box-shadow: 0 6px 14px rgba(63, 65, 22, 0.16);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.attraction-body {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+}
+
+.attraction-title {
+  display: grid;
+  gap: 6px;
+}
+
+.attraction-title h3 {
+  margin: 0;
+  color: #173f58;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.attraction-title span {
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px 7px;
+  border-radius: 999px;
+  color: #126b76;
+  background: #eef8f7;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.attraction-body p {
+  min-height: 42px;
+  margin: 0;
+  color: #627887;
+  font-size: 13px;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.attraction-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #edf3f7;
+  color: #7f919b;
+  font-size: 12px;
+}
+
+.attraction-meta span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .comment-section-head {
   align-items: flex-start;
 }
@@ -1194,6 +1364,10 @@ input {
   .weather-blue {
     min-height: auto;
   }
+
+  .attraction-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 760px) {
@@ -1222,6 +1396,10 @@ input {
 
   .weather-metrics {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .attraction-grid {
+    grid-template-columns: 1fr;
   }
 
   .comment-main {

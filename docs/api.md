@@ -26,7 +26,8 @@ Base URL：`http://localhost:8080`
 
 - `GET /api/weather/cities/{code}`
 - `code` 为候选城市编码，例如北京 `Wqsps`。
-- 返回城市、中央气象台实时天气、未来 48 小时预报、未来 7 天预报、缓存状态、景点推荐和评论。
+- 返回城市、中央气象台实时天气、未来 48 小时预报、未来 7 天预报、缓存状态、前 12 个高德景点 POI 和评论。
+- 景点字段包括：`id`、`name`、`type`、`typecode`、`address`、`location`、`pname`、`cityname`、`adname`、`adcode`、`tel`、`rating`、`photos`。
 
 ### 刷新天气缓存
 

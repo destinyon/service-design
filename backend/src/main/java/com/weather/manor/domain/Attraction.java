@@ -15,14 +15,51 @@ public class Attraction {
     @Column(nullable = false, length = 96)
     private String name;
 
+    @Column(name = "amap_id", length = 64)
+    private String amapId;
+
+    @Column(name = "poi_type", length = 128)
+    private String type;
+
+    @Column(length = 24)
+    private String typecode;
+
     @Column(nullable = false, length = 255)
     private String description;
 
-    @Column(length = 128)
+    @Column(length = 255)
     private String address;
 
     @Column(length = 128)
     private String tags;
+
+    @Column(length = 64)
+    private String location;
+
+    @Column(length = 64)
+    private String pname;
+
+    @Column(length = 64)
+    private String cityname;
+
+    @Column(length = 64)
+    private String adname;
+
+    @Column(length = 24)
+    private String adcode;
+
+    @Column(length = 64)
+    private String tel;
+
+    @Column(length = 16)
+    private String rating;
+
+    @Lob
+    @Column(name = "photos_json", columnDefinition = "LONGTEXT")
+    private String photosJson;
+
+    @Column(name = "display_order")
+    private Integer displayOrder;
 
     public Attraction() {
     }
@@ -59,6 +96,30 @@ public class Attraction {
         this.name = name;
     }
 
+    public String getAmapId() {
+        return amapId;
+    }
+
+    public void setAmapId(String amapId) {
+        this.amapId = amapId;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
+    public String getTypecode() {
+        return typecode;
+    }
+
+    public void setTypecode(String typecode) {
+        this.typecode = typecode;
+    }
+
     public String getDescription() {
         return description;
     }
@@ -82,5 +143,76 @@ public class Attraction {
     public void setTags(String tags) {
         this.tags = tags;
     }
-}
 
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
+    public String getPname() {
+        return pname;
+    }
+
+    public void setPname(String pname) {
+        this.pname = pname;
+    }
+
+    public String getCityname() {
+        return cityname;
+    }
+
+    public void setCityname(String cityname) {
+        this.cityname = cityname;
+    }
+
+    public String getAdname() {
+        return adname;
+    }
+
+    public void setAdname(String adname) {
+        this.adname = adname;
+    }
+
+    public String getAdcode() {
+        return adcode;
+    }
+
+    public void setAdcode(String adcode) {
+        this.adcode = adcode;
+    }
+
+    public String getTel() {
+        return tel;
+    }
+
+    public void setTel(String tel) {
+        this.tel = tel;
+    }
+
+    public String getRating() {
+        return rating;
+    }
+
+    public void setRating(String rating) {
+        this.rating = rating;
+    }
+
+    public String getPhotosJson() {
+        return photosJson;
+    }
+
+    public void setPhotosJson(String photosJson) {
+        this.photosJson = photosJson;
+    }
+
+    public Integer getDisplayOrder() {
+        return displayOrder;
+    }
+
+    public void setDisplayOrder(Integer displayOrder) {
+        this.displayOrder = displayOrder;
+    }
+}

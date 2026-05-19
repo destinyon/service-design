@@ -25,6 +25,7 @@ import java.util.List;
 public class MapResourceService {
     private static final Logger log = LoggerFactory.getLogger(MapResourceService.class);
     private static final String DATAV_BASE = "https://geo.datav.aliyun.com/areas_v3/bound/";
+    private static final String TAIWAN_ADCODE = "710000";
 
     private final RestTemplate restTemplate;
     private final MapResourceRepository mapResourceRepository;
@@ -67,7 +68,7 @@ public class MapResourceService {
     }
 
     private MapResource fetchAndSave(String scopeCode, String scopeName, String level, String adcode) {
-        String sourceUrl = DATAV_BASE + adcode + "_full.json";
+        String sourceUrl = datavSourceUrl(adcode);
         try {
             byte[] body = restTemplate.getForObject(sourceUrl, byte[].class);
             String geoJson = body == null ? null : new String(body, StandardCharsets.UTF_8);
@@ -102,8 +103,12 @@ public class MapResourceService {
     }
 
     private boolean isExpectedMapResource(MapResource resource, String adcode) {
-        String expectedSuffix = adcode + "_full.json";
-        return resource.getSourceUrl() != null && resource.getSourceUrl().endsWith(expectedSuffix);
+        return resource.getSourceUrl() != null && resource.getSourceUrl().equals(datavSourceUrl(adcode));
+    }
+
+    private String datavSourceUrl(String adcode) {
+        String suffix = TAIWAN_ADCODE.equals(adcode) ? ".json" : "_full.json";
+        return DATAV_BASE + adcode + suffix;
     }
 
     private MapResourceResponse toResponse(MapResource resource, String provinceCode) {

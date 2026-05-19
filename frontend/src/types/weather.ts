@@ -134,6 +134,27 @@ export interface DailyForecast {
   lowTemperature: string
 }
 
+export interface AttractionPhoto {
+  title: string
+  url: string
+}
+
+export interface Attraction {
+  id: string
+  name: string
+  type: string
+  typecode: string
+  address: string
+  location: string
+  pname: string
+  cityname: string
+  adname: string
+  adcode: string
+  tel: string
+  rating: string
+  photos: AttractionPhoto[]
+}
+
 export interface WeatherBundle {
   city: City
   weather: {
@@ -158,6 +179,7 @@ export interface WeatherBundle {
   }
   hourlyForecasts: HourlyForecast[]
   dailyForecasts: DailyForecast[]
+  attractions: Attraction[]
   comments: Comment[]
   message?: string
 }

@@ -1,6 +1,5 @@
 package com.weather.manor.dto;
 
-import com.weather.manor.domain.Attraction;
 import com.weather.manor.domain.City;
 import com.weather.manor.dto.NmcWeatherDtos.NmcWeatherBundle;
 import jakarta.validation.constraints.NotBlank;
@@ -17,7 +16,7 @@ public final class WeatherDtos {
             NmcWeatherBundle weather,
             List<HourlyForecast> hourlyForecasts,
             List<DailyForecast> dailyForecasts,
-            List<Attraction> attractions,
+            List<AttractionDto> attractions,
             List<CommentDto> comments,
             boolean stale,
             String message

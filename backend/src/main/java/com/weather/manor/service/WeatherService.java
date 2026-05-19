@@ -5,7 +5,6 @@ import com.weather.manor.domain.City;
 import com.weather.manor.domain.Province;
 import com.weather.manor.dto.WeatherDtos.SyncResult;
 import com.weather.manor.dto.WeatherDtos.WeatherBundle;
-import com.weather.manor.repository.AttractionRepository;
 import com.weather.manor.repository.CityRepository;
 import com.weather.manor.repository.CommentRepository;
 import com.weather.manor.repository.ProvinceRepository;
@@ -18,24 +17,24 @@ import java.util.List;
 @Service
 public class WeatherService {
     private final NmcWeatherService nmcWeatherService;
+    private final AttractionService attractionService;
     private final ProvinceRepository provinceRepository;
     private final CityRepository cityRepository;
-    private final AttractionRepository attractionRepository;
     private final CommentRepository commentRepository;
     private final CommentDtoMapper commentDtoMapper;
 
     public WeatherService(
             NmcWeatherService nmcWeatherService,
+            AttractionService attractionService,
             ProvinceRepository provinceRepository,
             CityRepository cityRepository,
-            AttractionRepository attractionRepository,
             CommentRepository commentRepository,
             CommentDtoMapper commentDtoMapper
     ) {
         this.nmcWeatherService = nmcWeatherService;
+        this.attractionService = attractionService;
         this.provinceRepository = provinceRepository;
         this.cityRepository = cityRepository;
-        this.attractionRepository = attractionRepository;
         this.commentRepository = commentRepository;
         this.commentDtoMapper = commentDtoMapper;
     }
@@ -67,7 +66,7 @@ public class WeatherService {
                 weather,
                 snapshot.hourlyForecasts(),
                 weather.forecasts(),
-                attractionRepository.findByCityCodeOrderByIdAsc(cityCode),
+                attractionService.attractions(city),
                 commentDtoMapper.toDtos(commentRepository.findByCityCodeOrderByCreatedAtAsc(cityCode)),
                 false,
                 weather.message()

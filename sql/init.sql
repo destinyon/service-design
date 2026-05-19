@@ -45,11 +45,24 @@ CREATE TABLE IF NOT EXISTS map_resources (
 CREATE TABLE IF NOT EXISTS attractions (
   id BIGINT PRIMARY KEY AUTO_INCREMENT,
   city_code VARCHAR(24) NOT NULL,
+  amap_id VARCHAR(64),
   name VARCHAR(96) NOT NULL,
+  poi_type VARCHAR(128),
+  typecode VARCHAR(24),
   description VARCHAR(255) NOT NULL,
-  address VARCHAR(128),
+  address VARCHAR(255),
   tags VARCHAR(128),
-  INDEX idx_attractions_city (city_code)
+  location VARCHAR(64),
+  pname VARCHAR(64),
+  cityname VARCHAR(64),
+  adname VARCHAR(64),
+  adcode VARCHAR(24),
+  tel VARCHAR(64),
+  rating VARCHAR(16),
+  photos_json LONGTEXT,
+  display_order INT,
+  INDEX idx_attractions_city (city_code),
+  INDEX idx_attractions_city_order (city_code, display_order)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE IF NOT EXISTS favorites (

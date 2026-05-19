@@ -2,6 +2,7 @@
 import type { AxiosError } from 'axios'
 import type {
   ApiResponse,
+  Attraction,
   City,
   Comment,
   DailyForecast,
@@ -245,6 +246,7 @@ export async function loadWeather(city: NormalizedCity): Promise<{
   weather: WeatherNow
   hourlyForecasts: HourlyForecast[]
   dailyForecasts: DailyForecast[]
+  attractions: Attraction[]
   comments: Comment[]
 }> {
   try {
@@ -266,7 +268,7 @@ export async function loadWeather(city: NormalizedCity): Promise<{
         feelsLike: live.feelsLike || temperature,
         humidity: live.humidity || '--',
         precipitation: live.precipitation,
-        aqi: '实时',
+        aqi: '-',
         windDirection: live.windDirection || '风向未知',
         windPower: live.windPower || '--',
         reportTime: live.reportTime || '--',
@@ -275,6 +277,7 @@ export async function loadWeather(city: NormalizedCity): Promise<{
       },
       hourlyForecasts,
       dailyForecasts,
+      attractions: Array.isArray(bundle.attractions) ? bundle.attractions.slice(0, 12) : [],
       comments: Array.isArray(bundle.comments) ? bundle.comments : []
     }
   } catch (error) {
