@@ -22,3 +22,10 @@ backend/src/main/resources/application-local.yml
 Thumbs.db
 .vscode/
 backend\src\main\resources\application-local.yml
+backend\target\
+.npm-cache\
+.vscode\
+.github\
+
+frontend\.vscode\
+frontend\npm-cache\
