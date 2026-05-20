@@ -1,4 +1,5 @@
 {
     "AndreaNovelHelper.workspaceDisabled": false,
-    "AndreaNovelHelper.smartTabGroupLock.enabled": false
+    "AndreaNovelHelper.smartTabGroupLock.enabled": false,
+    "java.configuration.updateBuildConfiguration": "interactive"
 }

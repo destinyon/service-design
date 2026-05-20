@@ -39,8 +39,10 @@ D:\service-design\backend\src\main\java\com\weather\manor\service\NmcWeatherServ
 D:\service-design\backend\src\main\java\com\weather\manor\service\OssStorageService.java
 D:\service-design\backend\src\main\java\com\weather\manor\service\UserService.java
 D:\service-design\backend\src\main\java\com\weather\manor\service\WeatherService.java
+D:\service-design\backend\src\main\java\com\weather\manor\ServletInitializer.java
 D:\service-design\backend\src\main\java\com\weather\manor\WeatherManorApplication.java
 D:\service-design\backend\src\main\java\com\weather\manor\web\AuthController.java
 D:\service-design\backend\src\main\java\com\weather\manor\web\MapController.java
+D:\service-design\backend\src\main\java\com\weather\manor\web\SpaController.java
 D:\service-design\backend\src\main\java\com\weather\manor\web\UserController.java
 D:\service-design\backend\src\main\java\com\weather\manor\web\WeatherController.java

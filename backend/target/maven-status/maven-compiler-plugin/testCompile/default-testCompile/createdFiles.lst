@@ -1,0 +1,5 @@
+com\weather\manor\service\NmcWeatherServiceTest$FakeNmcApiClient.class
+com\weather\manor\service\NmcWeatherServiceTest.class
+com\weather\manor\WeatherManorApplicationTests.class
+com\weather\manor\service\AttractionServiceTest.class
+com\weather\manor\service\MapResourceServiceTest.class

@@ -19,6 +19,15 @@ npm run build
 
 `.npm-cache` 是本地安装缓存目录，已加入 `.gitignore`，不需要提交。
 
+## WAR 打包验证
+
+```powershell
+cd backend
+mvn clean package
+```
+
+成功后生成 `backend/target/weather-manor-0.0.1-SNAPSHOT.war`。打包配置会排除本地 `application-local.yml`，避免数据库密码、JWT secret、OSS 密钥和高德 Key 进入 WAR。
+
 ## Postman 验证路径
 
 1. 调用登录接口获取普通用户 token。

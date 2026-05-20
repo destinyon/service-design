@@ -18,5 +18,6 @@
 - 核心业务资源全部存入 MySQL。
 - 外部天气接口数据不写入 MySQL，只保存在后端 2 分钟 TTL 内存缓存。
 - `sql/init.sql` 会重建 `service-design` 数据库，适合课程项目直接清库后初始化。
+- 课程提交时将 `sql/init.sql` 复制到 `deliverables/init.sql`，作为必要的数据库 SQL 导出/初始化文件一并提交。
 - 后端 JPA 使用 `ddl-auto=update`，课程验收前仍建议先执行 `sql/init.sql`。
 - 初始化账号为 `admin / 123456` 和 `why / 123456`；后端启动时也会自动补齐缺失账号。
