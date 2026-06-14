@@ -91,7 +91,7 @@ CREATE TABLE IF NOT EXISTS comments (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 INSERT INTO users (username, password_hash, email, display_name, role) VALUES
-('admin', '$2a$10$B9/Gn0ZGlKcssK320/w3VO8YF1jcLdsL8auFuMwlcwkLg2UiLIj6C', 'admin@weather.local', '管理员', 'ADMIN'),
+('admin', '$2a$10$B9/Gn0ZGlKcssK320/w3VO8YF1jcLdsL8auFuMwlcwkLg2UiLIj6C', 'admin@weather.local', 'admin', 'ADMIN'),
 ('why', '$2a$10$Yz4Odiji6c55IizzIkMkou6Mb/7VTHKHPvDHsfXU8GviXADhqNTBO', 'why@weather.local', 'why', 'USER');
 
 -- Province/city candidates use NMC codes as primary keys; city adcode stores administrative codes for map and weather APIs.
